@@ -1,0 +1,18 @@
+[package]
+name = "ara294"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 294 Tradução Comunitária — segmentos, revisão e glossário, local e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara294"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara294"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
