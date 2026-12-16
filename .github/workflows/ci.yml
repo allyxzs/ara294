@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes
+        run: |
+          chmod +x bin/ara294
+          cargo test
+      - name: Demo, exemplo e gráfico determinístico
+        run: |
+          cargo build --release
+          ./bin/ara294 --version
+          ./bin/ara294 demo
+          ./bin/ara294 analisar exemplo/traducao.json
+          ./bin/ara294 grafico /tmp/ara294-grafico.svg
+          diff assets/grafico.svg /tmp/ara294-grafico.svg
